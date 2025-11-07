@@ -1,0 +1,83 @@
+types brdTypes {
+
+
+	type bg_button_brd = button_standard {
+
+		size = { 180 25 }
+		allow_outside = yes
+		align = left|nobaseline
+
+		# onclick = "[PdxGuiTriggerAllAnimations('hide_bg')]"
+		# onrightclick = "[PdxGuiTriggerAllAnimations('hide_bg')]"
+		# tooltip = "right_click_light"
+		# button_ignore = none
+
+		icon = {
+			parentanchor = right
+			size = { 65% 100% }
+
+			name = "picture"
+			alpha = 0.6
+
+
+			background = {
+				block "picture" {
+
+				}
+				using = Mask_Rough_Edges
+				fittype = centercrop
+				modify_texture = {
+					texture = "gfx/interface/component_masks/mask_fade_horizontal_thick.dds"
+					blend_mode = alphamultiply
+					rotate_uv = 3
+					mirror = horizontal
+				}
+			}
+		}
+	}
+
+
+
+	type button_category_brd = button {
+		size = { 100% 30 }
+
+		background = {
+			using = Background_Area_Dark
+			alpha = 0.5
+		}
+
+		hbox = {
+			layoutpolicy_horizontal = expanding
+			spacing = 10
+			button_expand = {
+				size = { 22 22 }
+				alwaystransparent = yes
+				block "frame" {
+					visible = no
+					frame = "[Select_int32( GetVariableSystem.Exists('big_throneroom'), '(int32)1', '(int32)2')]"
+				}
+			}
+
+			button_checkbox = {
+				size = { 25 25 }
+				alwaystransparent = yes
+				block "check" {
+					visible = no
+				}
+			}
+
+			text_single = {
+				name = "category"
+				layoutpolicy_horizontal = expanding
+				# max_width = 170
+				align = nobaseline
+				default_format = "#clickable"
+
+				block "text"
+				{
+					raw_text = "test"
+				}
+			}
+		}
+	}
+}

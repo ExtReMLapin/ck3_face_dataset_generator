@@ -1,0 +1,30 @@
+﻿l_english:
+
+
+gene_height: "Height: [Add_float(Multiply_float( RulerDesignerWindow.GetMorphGeneValue( GeneCategory.Self ), '(float)0.00392'), '(float)0.5')|0%]"
+
+# slider values for adult men:
+
+# 0 = 115 cm
+# 128 = 50% = 172 cm
+# 255 = 222 cm
+
+# 172 - 115 = 57 (first "half" is 57 cm)
+# 222 - 172 = 50 (second "half" is 50 cm)
+
+# weird difference
+
+# 222-115 = 107 total range of height
+
+
+# this didn't calculate correctly and needs to be reworked
+
+# gene_height: "Height: [Min_float(Multiply_float( Add_float( Multiply_float( RulerDesignerWindow.GetMorphGeneValue( GeneCategory.Self ), '(float)0.0039'), '(float)0.5' ), FixedPointToFloat(GuiScope.SetRoot(RulerDesignerWindow.GetCharacterToOverwrite.MakeScope).AddScope( 'age', MakeScopeValue(IntToFixedPoint(RulerDesignerWindow.GetAge))).AddScope( 'female', MakeScopeBool( RulerDesignerWindow.IsFemale ) ).AddScope( 'dwarf', MakeScopeBool( RulerDesignerWindow.HasTrait(GetTrait('dwarf')) ) ).AddScope( 'giant', MakeScopeBool( RulerDesignerWindow.HasTrait(GetTrait('giant')) ) ).ScriptValue('sex_height'))), '(float)272')|0v] [Localize('cm')], $height_feet$"
+
+# we multiply the value between 0-255 by 0.39 to get normal percent, where 0.5 is the average height
+# we add 0.5 to use it as a multiplyer. Average height becomes 1.
+# then we multiply by all the other factors that can affect it and convert to cm
+# we limit to 272, that's the current world record.
+
+
+# height_feet: "[Divide_float(Min_float(Multiply_float( Add_float( Multiply_float( RulerDesignerWindow.GetMorphGeneValue( GeneCategory.Self ), '(float)0.0039'), '(float)0.5' ), FixedPointToFloat(GuiScope.SetRoot(RulerDesignerWindow.GetCharacterToOverwrite.MakeScope).AddScope( 'age', MakeScopeValue(IntToFixedPoint(RulerDesignerWindow.GetAge))).AddScope( 'female', MakeScopeBool( RulerDesignerWindow.IsFemale ) ).AddScope( 'dwarf', MakeScopeBool( RulerDesignerWindow.HasTrait(GetTrait('dwarf')) ) ).AddScope( 'giant', MakeScopeBool( RulerDesignerWindow.HasTrait(GetTrait('giant')) ) ).ScriptValue('sex_height'))), '(float)272'), '(float)30.48')|1v] [Localize('feet')]"

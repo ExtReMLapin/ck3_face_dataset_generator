@@ -1,0 +1,18 @@
+﻿
+@frontend_camera_height = 100 # Camera height, 153cm is original
+@frontend_camera_look_at_height = @[frontend_camera_height +0] # Camera tilt
+@frontend_camera_fov = 5
+
+body_height_brd = {
+	camera = {
+		position = cylindrical{ 3770 @frontend_camera_height 0 } # Radius, height, angle
+		# position = cylindrical{ 810 @frontend_camera_height -30.4 } # Perspective matching
+
+		look_at = { 0 @frontend_camera_look_at_height 0 } # L/R, U/D, F/B
+		# look_at = { -10 @frontend_camera_look_at_height 0 } # Perspective matching
+		fov = @frontend_camera_fov
+		camera_near_far = { 5 5000 }
+	}
+
+	unknown = camera_torso
+}

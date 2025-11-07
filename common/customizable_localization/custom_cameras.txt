@@ -1,0 +1,23 @@
+﻿camera_angle_brd = {
+	type = character
+	log_loc_errors = no
+	text = {
+		trigger = { NOT = { exists = var:rotation_brd } }
+		localization_key = "0"
+	}
+	text = {
+		localization_key = "[ROOT.Var('rotation_brd').GetValue|0]"
+	}
+}
+
+tilt_angle_brd = {
+	type = character
+	log_loc_errors = no
+	text = {
+		trigger = { NOT = { exists = var:tilt_brd } }
+		localization_key = "0"
+	}
+	text = {
+		localization_key = "[ROOT.Var('tilt_brd').GetValue|0]"
+	}
+}

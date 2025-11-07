@@ -1,0 +1,48 @@
+age_height = {
+	value = 1
+	subtract = {
+		value = 17
+		subtract = scope:age
+		multiply = 0.035
+	}
+	# doesn't take into account old people getting shorter!
+	max = 1
+}
+
+sex_height = {
+	value = 1
+	if = {
+		limit = {
+			scope:female = yes
+		}
+		value = 161
+	}
+	else = {
+		value = 175
+	}
+	if = {
+		limit = {
+			scope:dwarf = yes
+		}
+		multiply = 0.75
+	}
+	if = {
+		limit = {
+			scope:giant = yes
+		}
+		multiply = 1.21
+	}
+	multiply = 0.99
+	multiply = age_height
+}
+
+height_feet = {
+	value = sex_height
+	divide = 30.48
+}
+
+
+test = {
+	value = 100
+	add = scope:age
+}

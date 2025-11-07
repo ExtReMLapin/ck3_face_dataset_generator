@@ -1,0 +1,312 @@
+﻿rotate_portrait_left_brd = {
+	effect = {
+		if = {
+			limit = {
+				NOT = { has_variable = rotation_brd }
+			}
+			set_variable = {
+				name = rotation_brd
+				value = 0
+			}
+		}
+		if = {
+			limit = {
+				var:rotation_brd = 0
+			}
+			set_variable = {
+				name = rotation_brd
+				value = 359
+			}
+		}
+		else = {
+			change_variable = {
+				name = rotation_brd
+				add = -1
+			}
+		}
+	}
+}
+
+rotate_portrait_right_brd = {
+	effect = {
+		if = {
+			limit = {
+				NOT = { has_variable = rotation_brd }
+			}
+			set_variable = {
+				name = rotation_brd
+				value = 0
+			}
+		}
+		if = {
+			limit = {
+				var:rotation_brd = 359
+			}
+			set_variable = {
+				name = rotation_brd
+				value = 0
+			}
+		}
+		else = {
+			change_variable = {
+				name = rotation_brd
+				add = 1
+			}
+		}
+	}
+}
+
+rotate_portrait_down_brd = {
+    is_valid = {
+        var:tilt_brd < 300
+    }
+
+	effect = {
+		if = {
+			limit = {
+				NOT = { has_variable = tilt_brd }
+			}
+			set_variable = {
+				name = tilt_brd
+				value = 0
+			}
+		}
+        change_variable = {
+            name = tilt_brd
+            add = 3
+        }
+	}
+}
+
+rotate_portrait_up_brd = {
+    is_valid = {
+        var:tilt_brd > -300
+    }
+
+	effect = {
+		if = {
+			limit = {
+				NOT = { has_variable = tilt_brd }
+			}
+			set_variable = {
+				name = tilt_brd
+				value = 0
+			}
+		}
+        change_variable = {
+            name = tilt_brd
+            add = -3
+        }
+	}
+}
+
+reset_rotation_brd = {
+    effect = {
+        set_variable = {
+            name = rotation_brd
+            value = 0
+        }
+    }
+}
+
+reset_tilt_brd = {
+    effect = {
+        set_variable = {
+            name = tilt_brd
+            value = 0
+        }
+    }
+}
+
+reset_tilt_rotation_brd = {
+    effect = {
+        set_variable = {
+            name = rotation_brd
+            value = 0
+        }
+        set_variable = {
+            name = tilt_brd
+            value = 0
+        }
+    }
+}
+
+initialize_cameras_brd = {
+    effect = {
+			remove_global_variable = undress_brd
+        if = {
+            limit = {
+                NOT = { has_variable = rotation_brd }
+            }
+            set_variable = {
+                name = rotation_brd
+                value = 0
+            }
+        }
+        if = {
+            limit = {
+                NOT = { has_variable = tilt_brd }
+            }
+            set_variable = {
+                name = tilt_brd
+                value = 0
+            }
+        }
+				set_variable = {
+					name = zoom_brd
+					value = 1
+				}
+				set_variable = {
+					name = zoom_head_brd
+					value = 1
+				}
+    }
+}
+
+zoom_in_brd = {
+	scope = character
+
+	is_valid = {
+		OR = {
+			NOT = {
+				has_variable = zoom_brd
+			}
+			AND = {
+				has_variable = zoom_brd
+				var:zoom_brd < 3
+			}
+		}
+	}
+
+	effect = {
+		if = {
+			limit = {
+				NOT = { has_variable = zoom_brd }
+			}
+			set_variable = {
+				name = zoom_brd
+				value = 1
+			}
+		}
+		change_variable = {
+			name = zoom_brd
+			add = 0.1
+		}
+	}
+}
+
+zoom_out_brd = {
+	scope = character
+
+	is_valid = {
+		OR = {
+			NOT = {
+				has_variable = zoom_brd
+			}
+			AND = {
+				has_variable = zoom_brd
+				var:zoom_brd > 0.5
+			}
+		}
+	}
+
+	effect = {
+		if = {
+			limit = {
+				NOT = { has_variable = zoom_brd }
+			}
+			set_variable = {
+				name = zoom_brd
+				value = 1
+			}
+		}
+		change_variable = {
+			name = zoom_brd
+			add = -0.1
+		}
+	}
+}
+
+
+reset_zoom_brd = {
+	effect = {
+		set_variable = {
+			name = zoom_brd
+			value = 1
+		}
+	}
+}
+
+
+zoom_in_head_brd = {
+	scope = character
+
+	is_valid = {
+		OR = {
+			NOT = {
+				has_variable = zoom_head_brd
+			}
+			AND = {
+				has_variable = zoom_head_brd
+				var:zoom_head_brd < 6
+			}
+		}
+	}
+
+	effect = {
+		if = {
+			limit = {
+				NOT = { has_variable = zoom_head_brd }
+			}
+			set_variable = {
+				name = zoom_head_brd
+				value = 1
+			}
+		}
+		change_variable = {
+			name = zoom_head_brd
+			add = 0.1
+		}
+	}
+}
+
+zoom_out_head_brd = {
+	scope = character
+
+	is_valid = {
+		OR = {
+			NOT = {
+				has_variable = zoom_head_brd
+			}
+			AND = {
+				has_variable = zoom_head_brd
+				var:zoom_head_brd > 1
+			}
+		}
+	}
+
+	effect = {
+		if = {
+			limit = {
+				NOT = { has_variable = zoom_head_brd }
+			}
+			set_variable = {
+				name = zoom_head_brd
+				value = 1
+			}
+		}
+		change_variable = {
+			name = zoom_head_brd
+			add = -0.1
+		}
+	}
+}
+
+reset_zoom_head_brd = {
+	effect = {
+		set_variable = {
+			name = zoom_head_brd
+			value = 1
+		}
+	}
+}

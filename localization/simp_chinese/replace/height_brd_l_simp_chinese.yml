@@ -1,0 +1,2 @@
+﻿l_simp_chinese:
+ gene_height: "身高：[Add_float(Multiply_float( RulerDesignerWindow.GetMorphGeneValue( GeneCategory.Self ), '(float)0.00392'), '(float)0.5')|0%]"

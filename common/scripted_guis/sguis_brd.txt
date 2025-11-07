@@ -1,0 +1,27 @@
+﻿mousewheel_brd = {
+  effect = {
+    if = {
+      limit = {
+        NOT = { has_variable = mousewheel_brd }
+      }
+      set_variable = mousewheel_brd
+    }
+    else = {
+      remove_variable = mousewheel_brd
+    }
+  }
+}
+
+undress_brd = {
+  effect = {
+    if = {
+      limit = {
+        NOT = { has_global_variable = undress_brd }
+      }
+      set_global_variable = undress_brd
+    }
+    else = {
+      remove_global_variable = undress_brd
+    }
+  }
+}
